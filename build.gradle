@@ -31,6 +31,19 @@ dependencies {
     }
 }
 
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    gametestImplementation.extendsFrom implementation
+    gametestCompileOnly.extendsFrom compileOnly
+    gametestRuntimeOnly.extendsFrom runtimeOnly
+}
+
 neoForge {
     version = project.neo_version
 
@@ -52,6 +65,16 @@ neoForge {
                 delete 'run/server/kubejs/server_scripts/tw_kjstest.js'
             }
         }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = project.file('build/gametest')
+            systemProperty 'java.awt.headless', 'true'
+            jvmArgument '-Xmx2G'
+            jvmArgument '-XX:ActiveProcessorCount=4'
+            programArgument '--tests'
+            programArgument "${mod_id}:*"
+        }
         configureEach {
             systemProperty 'forge.logging.markers', ''
             logLevel = org.slf4j.event.Level.INFO
@@ -61,9 +84,12 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
         }
     }
 }
+
+neoForge.addModdingDependenciesTo(sourceSets.gametest)
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
     var replaceProperties = [
