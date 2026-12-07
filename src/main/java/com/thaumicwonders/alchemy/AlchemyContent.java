@@ -60,7 +60,7 @@ public final class AlchemyContent {
 
     // ---- Everburning Urn ------------------------------------------------------------------------------------------
     public static final DeferredBlock<EverburningUrnBlock> EVERBURNING_URN = TWRegistry.block("everburning_urn",
-            EverburningUrnBlock::new, p -> device(p).noOcclusion());
+            EverburningUrnBlock::new, p -> device(p).noOcclusion().lightLevel(st -> 14));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EverburningUrnBlockEntity>> EVERBURNING_URN_BE =
             BLOCK_ENTITIES.register("everburning_urn", () -> BlockEntityType.Builder.of(EverburningUrnBlockEntity::new, EVERBURNING_URN.get()).build(null));
 
@@ -174,13 +174,10 @@ public final class AlchemyContent {
 
     private static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(EssentiaCapabilities.TRANSPORT, CREATIVE_ESSENTIA_JAR_BE.get(), (be, side) -> (com.leclowndu93150.thaumaturge.api.essentia.IEssentiaTransport) be);
-        event.registerBlockEntity(EssentiaCapabilities.STORAGE, CREATIVE_ESSENTIA_JAR_BE.get(), (be, side) -> be.storage(side));
+        event.registerBlockEntity(EssentiaCapabilities.STORAGE, CREATIVE_ESSENTIA_JAR_BE.get(), (be, side) -> side != null && be.connectsOn(side) ? be.storage(side) : null);
         event.registerBlockEntity(AspectCapabilities.CONTAINER, CREATIVE_ESSENTIA_JAR_BE.get(), (be, side) -> be);
         event.registerBlockEntity(EssentiaCapabilities.TRANSPORT, FLUX_DISTILLER_BE.get(), (be, side) -> be);
         event.registerBlockEntity(AspectCapabilities.CONTAINER, FLUX_DISTILLER_BE.get(), (be, side) -> be);
-        // The urn only gives lava out of its top, as the original's fluid handler did.
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, EVERBURNING_URN_BE.get(),
-                (be, side) -> side == null || side == Direction.UP ? be.tank() : null);
     }
 
     /** Disenchanting with the Disjunction Cloth releases 5 vis per enchantment level at the crafter. */

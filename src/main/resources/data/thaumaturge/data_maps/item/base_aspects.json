@@ -246,6 +246,12 @@
         "aspect": "thaumaturge:alkimia",
         "amount": 15
       }
+    ],
+    "thaumaturgicwonders:vishroom_spore": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 1
+      }
     ]
   }
 }
