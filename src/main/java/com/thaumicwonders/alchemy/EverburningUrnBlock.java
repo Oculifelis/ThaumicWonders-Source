@@ -25,7 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import org.jspecify.annotations.Nullable;
 
-/** Everburning Urn block: buckets draw its lava; a full urn smokes and flickers. */
+/** Eternal Brazier block (registry id everburning_urn): always burning, burns hostile mobs nearby. */
 public class EverburningUrnBlock extends BaseEntityBlock {
     public static final MapCodec<EverburningUrnBlock> CODEC = simpleCodec(EverburningUrnBlock::new);
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 16, 14);
@@ -55,26 +55,8 @@ public class EverburningUrnBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof EverburningUrnBlockEntity urn)) {
-            return InteractionResult.PASS;
-        }
-        if (level.isClientSide()) {
-            return InteractionResult.SUCCESS;
-        }
-        // Any face works with a bucket, as in the original; pipes only reach the tank from the top.
-        if (FluidUtil.interactWithFluidHandler(player, hand, pos, urn.tank(), null)) {
-            urn.sync();
-            level.playSound(null, pos, SoundEvents.BUCKET_FILL_LAVA, SoundSource.BLOCKS, 0.33F,
-                    1.0F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.3F);
-            return InteractionResult.SUCCESS_SERVER;
-        }
-        return InteractionResult.TRY_WITH_EMPTY_HAND;
-    }
-
-    @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (level.getBlockEntity(pos) instanceof EverburningUrnBlockEntity urn && urn.isFull()) {
+        {
             double x = pos.getX() + 0.5 + (random.nextFloat() - random.nextFloat()) * 0.1;
             double y = pos.getY() + 1.1;
             double z = pos.getZ() + 0.5 + (random.nextFloat() - random.nextFloat()) * 0.1;
