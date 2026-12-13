@@ -97,9 +97,14 @@ public class AlkahestVatBlock extends BaseEntityBlock {
         if (stack.isEmpty() || hit.getDirection() != Direction.UP) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
+        if (AspectIndexAccess.of(stack.copyWithCount(1)).totalAmount() <= 0) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
         if (!level.isClientSide()) {
             releaseVis(level, pos, stack.copyWithCount(1));
-            stack.shrink(1);
+            if (!player.hasInfiniteMaterials()) {
+                stack.shrink(1);
+            }
             hiss(level, pos);
         }
         return ItemInteractionResult.SUCCESS;

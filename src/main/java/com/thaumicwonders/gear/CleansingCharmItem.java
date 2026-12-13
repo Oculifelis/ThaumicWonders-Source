@@ -34,7 +34,8 @@ public class CleansingCharmItem extends Item implements ICurioItem {
         if (!(context.entity() instanceof ServerPlayer player)) {
             return;
         }
-        if (WarpHelper.getWarp(player).get(WarpType.NORMAL) <= 0) {
+        var warp = WarpHelper.getWarp(player);
+        if (warp == null || warp.get(WarpType.NORMAL) <= 0) {
             return;
         }
         if (NightVisionGogglesItem.hasEnergy(stack)) {

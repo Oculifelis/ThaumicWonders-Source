@@ -14,6 +14,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -151,6 +152,14 @@ public class ChamberBlock extends BaseEntityBlock {
         super.destroy(level, pos, state);
         if (!level.isClientSide()) {
             destroyChamber(level, pos, state, pos);
+        }
+    }
+
+    @Override
+    public void wasExploded(Level level, BlockPos pos, Explosion explosion) {
+        super.wasExploded(level, pos, explosion);
+        if (!level.isClientSide()) {
+            destroyChamber(level, pos, Blocks.AIR.defaultBlockState(), pos);
         }
     }
 

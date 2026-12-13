@@ -1,5 +1,6 @@
 package com.thaumicwonders.alchemy;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -30,6 +31,14 @@ public class HexamitePrimed extends PrimedTnt {
         primed.zo = z;
         primed.igniter = igniter;
         return primed;
+    }
+
+    @Override
+    protected void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (!tag.contains("fuse")) {
+            setFuse(80);
+        }
     }
 
     @Override

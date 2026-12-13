@@ -67,5 +67,20 @@ public class MeatyOrbBlockEntity extends OrbBlockEntity {
         for (ItemStack drop : DeviceLoot.roll(level, worldPosition, DeviceLoot.MEATY_ORB)) {
             level.addFreshEntity(new ItemEntity(level, x, level.getMaxBuildHeight() - 1, z, drop));
         }
+        setChanged();
+    }
+
+    @Override
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if (activeCounter > 0) {
+            tag.putInt("activeCounter", activeCounter);
+        }
+    }
+
+    @Override
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        activeCounter = tag.getInt("activeCounter");
     }
 }

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thaumaturgicwonders:bone_bow",
+    "thaumaturgicwonders:alchemist_stone",
+    "thaumaturgicwonders:transmuter_stone",
+    "thaumaturgicwonders:alienist_stone"
+  ]
+}

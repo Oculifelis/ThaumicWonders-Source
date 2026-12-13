@@ -60,13 +60,16 @@ public class NightVisionGogglesItem extends ArmorItem implements ICurioItem {
 
     /** The original's energy counter: count down, and take one vis when it runs out. Shared with the charm. */
     static void consumeEnergy(ItemStack stack, LivingEntity wearer, int perVis) {
-        int energy = stack.getOrDefault(TTDataComponents.ENERGY.get(), 0);
+        int prev = stack.getOrDefault(TTDataComponents.ENERGY.get(), 0);
+        int energy = prev;
         if (energy > 0) {
             energy--;
         } else if (RechargeAccess.consumeCharge(stack, wearer, 1)) {
             energy = perVis;
         }
-        stack.set(TTDataComponents.ENERGY.get(), energy);
+        if (energy != prev) {
+            stack.set(TTDataComponents.ENERGY.get(), energy);
+        }
     }
 
     static boolean hasEnergy(ItemStack stack) {

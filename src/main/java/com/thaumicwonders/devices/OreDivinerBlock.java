@@ -3,6 +3,7 @@ package com.thaumicwonders.devices;
 import net.minecraft.world.ItemInteractionResult;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -46,9 +47,9 @@ public class OreDivinerBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof OreDivinerBlockEntity diviner) {
+        if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof OreDivinerBlockEntity diviner) {
             diviner.setSearchStack(ItemStack.EMPTY);
-            PacketDistributor.sendToAllPlayers(new DevicesNetwork.OreDivinerStop(pos));
+            PacketDistributor.sendToPlayersInDimension(serverLevel, new DevicesNetwork.OreDivinerStop(pos));
         }
         return InteractionResult.SUCCESS;
     }
@@ -59,9 +60,9 @@ public class OreDivinerBlock extends BaseEntityBlock {
         if (!OreMatch.isOre(stack)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof OreDivinerBlockEntity diviner) {
+        if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof OreDivinerBlockEntity diviner) {
             diviner.setSearchStack(stack);
-            PacketDistributor.sendToAllPlayers(new DevicesNetwork.OreDivinerStop(pos));
+            PacketDistributor.sendToPlayersInDimension(serverLevel, new DevicesNetwork.OreDivinerStop(pos));
             PacketDistributor.sendToPlayer(serverPlayer, new DevicesNetwork.OreDivinerSearch(pos, stack.copyWithCount(1)));
         }
         return ItemInteractionResult.SUCCESS;

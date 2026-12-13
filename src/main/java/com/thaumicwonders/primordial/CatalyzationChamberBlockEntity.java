@@ -87,25 +87,27 @@ public class CatalyzationChamberBlockEntity extends ChamberBlockEntity implement
                 ItemStack result = stone == null ? ItemStack.EMPTY : CatalyzationRecipe.refine(server, equippedStone, stack);
                 if (result.isEmpty()) {
                     // As the original: with no stone (or a rejected item) the whole stack comes out unchanged.
-                    result = stack.copy();
+                    eject(stack.copy());
+                    stacks.set(slot, ItemStack.EMPTY);
+                    popSound();
                 } else {
                     equippedStone.hurtAndBreak(1, server, null, item -> {
                     });
                     if (equippedStone.isEmpty()) {
                         equippedStone = ItemStack.EMPTY;
                     }
-                }
-                if (speedyTime > 0) {
-                    speedyTime--;
-                }
-                eject(result.copy());
-                playEffects(server, stone);
-                if (stone != null && server.getRandom().nextInt(stone.fluxChance()) == 0) {
-                    AuraHelper.polluteAura(server, worldPosition.relative(outputSide()), 1.0F, true);
-                }
-                stack.shrink(result.getCount());
-                if (stack.isEmpty()) {
-                    stacks.set(slot, ItemStack.EMPTY);
+                    if (speedyTime > 0) {
+                        speedyTime--;
+                    }
+                    eject(result.copy());
+                    playEffects(server, stone);
+                    if (stone.fluxChance() > 0 && server.getRandom().nextInt(stone.fluxChance()) == 0) {
+                        AuraHelper.polluteAura(server, worldPosition.relative(outputSide()), 1.0F, true);
+                    }
+                    stack.shrink(1);
+                    if (stack.isEmpty()) {
+                        stacks.set(slot, ItemStack.EMPTY);
+                    }
                 }
                 sync();
                 break;
