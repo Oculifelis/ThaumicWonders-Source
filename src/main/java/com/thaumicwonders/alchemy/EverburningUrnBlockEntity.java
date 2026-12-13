@@ -41,6 +41,9 @@ public class EverburningUrnBlockEntity extends AlchemyBlockEntity {
         if (targets.isEmpty()) {
             return;
         }
+        if (AuraHelper.drainVis(level, pos, VIS_PER_PULSE, true) < VIS_PER_PULSE * 0.99F) {
+            return;
+        }
         float drained = AuraHelper.drainVis(level, pos, VIS_PER_PULSE, false);
         if (drained < VIS_PER_PULSE * 0.99F) {
             return;

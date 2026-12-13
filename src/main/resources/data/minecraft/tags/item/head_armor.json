@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicwonders:void_fortress_helm"
+    "thaumaturgicwonders:void_fortress_helm",
+    "thaumaturgicwonders:night_vision_goggles"
   ]
 }

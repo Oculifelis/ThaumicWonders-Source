@@ -179,8 +179,10 @@ public class FlyingCarpetEntity extends Entity {
     public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
         if (this.level() instanceof ServerLevel server) {
             if (player.isShiftKeyDown()) {
-                this.spawnAtLocation(server, this.toItem(), 0.0F);
-                this.discard();
+                if (!this.isRemoved() && !this.isVehicle()) {
+                    this.spawnAtLocation(server, this.toItem(), 0.0F);
+                    this.discard();
+                }
             } else if (!this.isVehicle()) {
                 player.startRiding(this);
             }

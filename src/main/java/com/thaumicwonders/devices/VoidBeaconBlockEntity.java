@@ -110,8 +110,12 @@ public class VoidBeaconBlockEntity extends EssentiaDeviceBlockEntity {
             if (be.canMakeProgress()) {
                 be.drainRifts(server);
             }
-            while (be.canConjureItem(server)) {
-                be.eject(server, be.conjure(server));
+            while (be.canConjureItem()) {
+                ItemStack conjured = be.conjure(server);
+                if (conjured.isEmpty() || !be.canEject(server, conjured)) {
+                    break;
+                }
+                be.eject(server, conjured);
                 be.progress -= PROGRESS_REQUIRED;
                 be.essentiaAmount -= be.requiredEssentia();
                 if (be.essentiaAmount <= 0) {
@@ -136,8 +140,8 @@ public class VoidBeaconBlockEntity extends EssentiaDeviceBlockEntity {
         return validPlacement && enabled() && hasEnoughEssentia() && progress < PROGRESS_REQUIRED;
     }
 
-    private boolean canConjureItem(ServerLevel level) {
-        return validPlacement && enabled() && hasEnoughEssentia() && progress >= PROGRESS_REQUIRED && canEject(level);
+    private boolean canConjureItem() {
+        return validPlacement && enabled() && hasEnoughEssentia() && progress >= PROGRESS_REQUIRED;
     }
 
     public int requiredEssentia() {
@@ -259,14 +263,19 @@ public class VoidBeaconBlockEntity extends EssentiaDeviceBlockEntity {
         return map;
     }
 
-    private boolean canEject(ServerLevel level) {
+    private boolean canEject(ServerLevel level, ItemStack stack) {
+        if (stack.isEmpty()) {
+            return false;
+        }
+        ItemResource resource = ItemResource.of(stack);
         for (Direction face : Direction.Plane.HORIZONTAL) {
             ResourceHandler<ItemResource> handler = level.getCapability(Capabilities.Item.BLOCK, worldPosition.relative(face), face.getOpposite());
-            if (handler != null) {
-                for (int slot = 0; slot < handler.size(); slot++) {
-                    if (handler.getResource(slot).isEmpty()) {
-                        return true;
-                    }
+            if (handler == null) {
+                continue;
+            }
+            try (Transaction tx = Transaction.openRoot()) {
+                if (handler.insert(resource, stack.getCount(), tx) > 0) {
+                    return true;
                 }
             }
         }

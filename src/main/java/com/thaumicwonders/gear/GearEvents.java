@@ -22,6 +22,7 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -111,11 +112,19 @@ public final class GearEvents {
                 event.addReductionModifier(DamageContainer.Reduction.ARMOR, (container, reduction) -> 0.0F);
             }
         }
+    }
 
-        // Void Fortress helm life-leech: a chance of amount/12 to heal its wearer one point per hit dealt.
-        if (source.getEntity() instanceof Player leecher && leecher != target
+    /** Void Fortress helm life-leech: a chance of dealt damage/12 to heal its wearer one point per hit landed. */
+    @SubscribeEvent
+    public static void postDamage(LivingDamageEvent.Post event) {
+        float dealt = event.getInflictedDamage();
+        if (dealt <= 0.0F) {
+            return;
+        }
+        LivingEntity target = event.getEntity();
+        if (event.getSource().getEntity() instanceof Player leecher && leecher != target
                 && GearContent.isVoidFortress(leecher.getItemBySlot(EquipmentSlot.HEAD))
-                &&leecher.getRandom().nextFloat() < event.getAmount() / 12.0F) {
+                && leecher.getRandom().nextFloat() < dealt / 12.0F) {
             leecher.heal(1.0F);
         }
     }

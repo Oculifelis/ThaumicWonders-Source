@@ -4,9 +4,11 @@ import com.mojang.serialization.MapCodec;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -103,6 +105,15 @@ public class PlaceholderBlock extends BaseEntityBlock {
         if (level.isClientSide()) {
             return;
         }
+        BlockPos chamber = findChamber(level, pos);
+        if (chamber != null) {
+            ChamberBlock.destroyChamber(level, chamber, level.getBlockState(chamber), pos);
+        }
+    }
+
+    @Override
+    public void wasExploded(ServerLevel level, BlockPos pos, Explosion explosion) {
+        super.wasExploded(level, pos, explosion);
         BlockPos chamber = findChamber(level, pos);
         if (chamber != null) {
             ChamberBlock.destroyChamber(level, chamber, level.getBlockState(chamber), pos);

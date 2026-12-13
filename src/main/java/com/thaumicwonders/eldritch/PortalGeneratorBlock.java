@@ -80,7 +80,7 @@ public class PortalGeneratorBlock extends BaseEntityBlock {
             // The original only kept the link when it could open the portal at once; here the link is always kept,
             // so a generator placed under something still works once the space is cleared and it is re-powered.
             generator.setLink(link);
-            if (level.isEmptyBlock(pos.above()) && level.isEmptyBlock(pos.above(2)) && level.isEmptyBlock(pos.above(3))) {
+            if (state.getValue(ENABLED) && level.isEmptyBlock(pos.above()) && level.isEmptyBlock(pos.above(2)) && level.isEmptyBlock(pos.above(3))) {
                 generator.spawnPortal();
             }
         }

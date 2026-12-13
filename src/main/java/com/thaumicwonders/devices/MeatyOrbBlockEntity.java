@@ -14,6 +14,8 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * Meaty Orb: 250 each of Victus (relative west), Aqua (east) and Alienis (back) start fifteen seconds of raw meat
@@ -67,5 +69,20 @@ public class MeatyOrbBlockEntity extends OrbBlockEntity {
         for (ItemStack drop : DeviceLoot.roll(level, worldPosition, DeviceLoot.MEATY_ORB)) {
             level.addFreshEntity(new ItemEntity(level, x, level.getMaxY(), z, drop));
         }
+        setChanged();
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput out) {
+        super.saveAdditional(out);
+        if (activeCounter > 0) {
+            out.putInt("activeCounter", activeCounter);
+        }
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput in) {
+        super.loadAdditional(in);
+        activeCounter = in.getIntOr("activeCounter", 0);
     }
 }
