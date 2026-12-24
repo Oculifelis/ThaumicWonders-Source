@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "thaumaturgicwonders:carpet_keeps_its_name",
+  "environment": "minecraft:default",
+  "structure": "minecraft:empty",
+  "max_ticks": 20
+}

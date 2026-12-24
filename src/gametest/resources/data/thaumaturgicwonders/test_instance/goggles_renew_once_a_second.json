@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "thaumaturgicwonders:goggles_renew_once_a_second",
+  "environment": "minecraft:default",
+  "structure": "minecraft:empty",
+  "max_ticks": 20
+}

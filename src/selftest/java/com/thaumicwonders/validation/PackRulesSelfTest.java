@@ -4,6 +4,7 @@ import com.leclowndu93150.thaumaturge.api.aspect.IAspect;
 import com.leclowndu93150.thaumaturge.api.aspect.TTAspects;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.thaumicwonders.ThaumicWonders;
+import com.thaumicwonders.alchemy.AlchemyContent;
 import com.thaumicwonders.data.DeviceLoot;
 import com.thaumicwonders.data.DeviceRules;
 import com.thaumicwonders.data.EncounterRules;
@@ -27,6 +28,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
@@ -56,6 +58,7 @@ final class PackRulesSelfTest {
         check.accept("avatar seed limits", () -> seeds(level, override));
         check.accept("primal arrow hit and damage", () -> arrows(level, override));
         check.accept("armor, sword, set membership and bonuses", () -> equipment(level, override));
+        check.accept("panacea cure and effects", () -> panacea(level, override));
     }
 
     private static void require(boolean ok, String detail) {
@@ -242,6 +245,17 @@ final class PackRulesSelfTest {
         GearContent.PRIMAL_DESTROYER.get().hurtEnemy(sword, cow, FakePlayerFactory.getMinecraft(level));
         require(PrimalDestroyerItem.hunger(sword) == (override ? 36 : 0) && cow.hasEffect(MobEffects.GLOWING) == override
                 && cow.hasEffect(MobEffects.WEAKNESS) != override, "sword on-hit hunger and effects");
+    }
+
+    private static void panacea(ServerLevel level, boolean override) {
+        var cow = EntityType.COW.create(level, EntitySpawnReason.COMMAND);
+        require(cow != null, "missing eater");
+        cow.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 600));
+        var panacea = AlchemyContent.PANACEA.get();
+        panacea.finishUsingItem(new ItemStack(panacea), level, cow);
+        require(cow.hasEffect(MobEffects.WEAKNESS) == override, "panacea cure did not follow the pack");
+        require(cow.hasEffect(MobEffects.GLOWING) == override && cow.hasEffect(MobEffects.REGENERATION) != override
+                && cow.hasEffect(MobEffects.ABSORPTION) != override, "panacea effects did not follow the pack");
     }
 
     private static void equipment(ServerLevel level, boolean override) {

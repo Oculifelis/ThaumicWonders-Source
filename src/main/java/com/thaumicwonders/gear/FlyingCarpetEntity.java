@@ -1,6 +1,7 @@
 package com.thaumicwonders.gear;
 
 import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -196,6 +197,9 @@ public class FlyingCarpetEntity extends Entity {
         DyeColor color = this.getDyeColor();
         if (color != null) {
             stack.set(GearContent.DYE.get(), color);
+        }
+        if (this.getCustomName() != null) {
+            stack.set(DataComponents.CUSTOM_NAME, this.getCustomName());
         }
         stack.set(TTDataComponents.CHARGE.get(), this.getVisCharge());
         stack.set(TTDataComponents.ENERGY.get(), this.getEnergy());

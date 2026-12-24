@@ -1,6 +1,12 @@
 {
   "values": {
     "thaumaturgicwonders:ore_diviner": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "devices"
+        }
+      ],
       "fallback": 12632256,
       "colors": [
         {

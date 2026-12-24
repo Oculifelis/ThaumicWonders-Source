@@ -28,6 +28,8 @@ import org.jspecify.annotations.Nullable;
  * instead of the original's NBT position. Each kind is a structure tag, {@code thaumaturgicwonders:structure_diviner/<kind>}.
  */
 public class StructureDivinerItem extends Item {
+    private static final int SEARCH_COOLDOWN = 20;
+
     public StructureDivinerItem(Properties properties) {
         super(properties);
     }
@@ -53,7 +55,7 @@ public class StructureDivinerItem extends Item {
     /** Resolve the selected tag against the current pack after any intervening reload. */
     static void act(ServerPlayer player, Optional<Identifier> target) {
         ItemStack stack = held(player);
-        if (stack == null) {
+        if (stack == null || player.getCooldowns().isOnCooldown(stack)) {
             return;
         }
         if (target.isEmpty()) {
@@ -62,6 +64,8 @@ public class StructureDivinerItem extends Item {
         }
         Diviner rule = Diviner.of(stack);
         if (!rule.allows(target.get())) return;
+        // A structure search is costly; one a second at most, however fast the buttons are pressed.
+        player.getCooldowns().addCooldown(stack, SEARCH_COOLDOWN);
         ServerLevel level = player.level();
         TagKey<Structure> tag = TagKey.create(Registries.STRUCTURE, target.get());
         BlockPos found = level.findNearestMapStructure(tag, player.blockPosition(), rule.radius(), false);

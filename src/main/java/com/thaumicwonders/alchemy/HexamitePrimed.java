@@ -5,6 +5,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gamerules.GameRules;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -39,7 +40,7 @@ public class HexamitePrimed extends PrimedTnt {
 
     @Override
     protected void explode() {
-        if (level() instanceof ServerLevel server) {
+        if (level() instanceof ServerLevel server && server.getGameRules().get(GameRules.TNT_EXPLODES)) {
             FluxExplosion.create(server, this, getX(), getY() + getBbHeight() / 16.0, getZ(), 6.0F, true, true, false);
         }
     }

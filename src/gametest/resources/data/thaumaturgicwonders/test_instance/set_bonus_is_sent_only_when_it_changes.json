@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "thaumaturgicwonders:set_bonus_is_sent_only_when_it_changes",
+  "environment": "minecraft:default",
+  "structure": "minecraft:empty",
+  "max_ticks": 20
+}

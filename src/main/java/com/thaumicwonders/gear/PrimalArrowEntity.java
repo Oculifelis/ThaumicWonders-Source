@@ -7,6 +7,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.EnderMan;
@@ -28,6 +29,9 @@ import org.jspecify.annotations.Nullable;
 public class PrimalArrowEntity extends AbstractArrow {
     private static final EntityDataAccessor<Integer> ARROW_TYPE = SynchedEntityData.defineId(PrimalArrowEntity.class, EntityDataSerializers.INT);
     private static final double BASE_DAMAGE = 2.0;
+
+    /** Set while a hit is worked out: whether the target took it. */
+    private boolean landed;
 
     public enum Kind implements StringRepresentable {
         AIR, EARTH, FIRE, WATER, ORDER, ENTROPY;
@@ -126,16 +130,25 @@ public class PrimalArrowEntity extends AbstractArrow {
     protected void onHitEntity(EntityHitResult hit) {
         ArrowProfile rule = profile();
         float seconds = isOnFire() ? rule.burningSeconds() : rule.igniteSeconds();
-        if (seconds > 0 && !(hit.getEntity() instanceof EnderMan)) {
+        Entity target = hit.getEntity();
+        boolean lights = seconds > 0 && !(target instanceof EnderMan);
+        int fireBefore = target.getRemainingFireTicks();
+        if (lights) {
             // Fire arrows always light the target, longer if the arrow itself burns.
-            hit.getEntity().igniteForSeconds(seconds);
+            target.igniteForSeconds(seconds);
         }
+        landed = false;
         super.onHitEntity(hit);
+        if (lights && !landed && target instanceof LivingEntity) {
+            // A refused hit (PvP off, a protected area, a shield) must not leave the target burning, as with vanilla arrows.
+            target.setRemainingFireTicks(fireBefore);
+        }
     }
 
     @Override
     protected void doPostHurtEffects(LivingEntity target) {
         super.doPostHurtEffects(target);
+        landed = true;
         profile().applyEffects(target, getEffectSource());
     }
 }

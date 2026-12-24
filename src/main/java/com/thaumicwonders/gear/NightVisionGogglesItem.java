@@ -41,19 +41,31 @@ public class NightVisionGogglesItem extends Item implements ICurioItem {
 
     private static void wornTick(ItemStack stack, LivingEntity wearer) {
         consumeEnergy(stack, wearer, ENERGY_PER_VIS);
-        if (hasEnergy(stack)) {
+        // Topped up once a second: every renewal is sent to the player.
+        if ((wearer.tickCount % STEP == 0 || !wearer.hasEffect(MobEffects.NIGHT_VISION)) && hasEnergy(stack)) {
             wearer.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, true, false));
         }
     }
 
-    /** The original's energy counter: count down, and take one vis when it runs out. Shared with the charm. */
+    /** Energy (and the charm's progress) move in steps this many ticks apart, so the worn item is not re-sent every tick. */
+    static final int STEP = 20;
+
+    /**
+     * The original's energy counter: count down, and take one vis when it runs out (one vis lasts perVis + 1 ticks).
+     * Counted in steps of {@link #STEP} ticks with the same total drain. Shared with the charm.
+     */
     static void consumeEnergy(ItemStack stack, LivingEntity wearer, int perVis) {
+        if (wearer.tickCount % STEP != 0) {
+            return;
+        }
         int prev = stack.getOrDefault(TTDataComponents.ENERGY.get(), 0);
-        int energy = prev;
-        if (energy > 0) {
-            energy--;
+        int energy;
+        if (prev >= STEP) {
+            energy = prev - STEP;
         } else if (RechargeAccess.consumeCharge(stack, wearer, 1)) {
-            energy = perVis;
+            energy = prev + perVis + 1 - STEP;
+        } else {
+            energy = 0;
         }
         if (energy != prev) {
             stack.set(TTDataComponents.ENERGY.get(), energy);

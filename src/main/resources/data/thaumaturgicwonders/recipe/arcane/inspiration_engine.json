@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "devices"
+    }
+  ],
   "type": "thaumaturge:arcane_workbench_shaped",
   "research": {
     "entry": "thaumaturgicwonders:inspiration_engine"

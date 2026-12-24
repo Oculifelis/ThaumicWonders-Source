@@ -1,7 +1,16 @@
 {
   "values": [
-    "thaumaturgicwonders:void_fortress_helm",
-    "thaumaturgicwonders:void_fortress_chest",
-    "thaumaturgicwonders:void_fortress_legs"
+    {
+      "id": "thaumaturgicwonders:void_fortress_helm",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:void_fortress_chest",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:void_fortress_legs",
+      "required": false
+    }
   ]
 }

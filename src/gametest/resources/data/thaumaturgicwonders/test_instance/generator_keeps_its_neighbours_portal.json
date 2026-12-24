@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "thaumaturgicwonders:generator_keeps_its_neighbours_portal",
+  "environment": "minecraft:default",
+  "structure": "minecraft:empty",
+  "max_ticks": 20
+}

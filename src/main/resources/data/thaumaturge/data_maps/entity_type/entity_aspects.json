@@ -1,19 +1,27 @@
 {
   "replace": false,
   "values": {
-    "thaumaturgicwonders:corruption_avatar": [
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 40
-      },
-      {
-        "aspect": "thaumaturge:humanus",
-        "amount": 40
-      },
-      {
-        "aspect": "thaumaturge:vitium",
-        "amount": 40
-      }
-    ]
+    "thaumaturgicwonders:corruption_avatar": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "eldritch"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "aspect": "thaumaturge:alienis",
+          "amount": 40
+        },
+        {
+          "aspect": "thaumaturge:humanus",
+          "amount": 40
+        },
+        {
+          "aspect": "thaumaturge:vitium",
+          "amount": 40
+        }
+      ]
+    }
   }
 }

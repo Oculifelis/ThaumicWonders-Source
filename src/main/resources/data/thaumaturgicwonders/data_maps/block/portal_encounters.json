@@ -1,6 +1,12 @@
 {
   "values": {
     "thaumaturgicwonders:portal_generator": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "eldritch"
+        }
+      ],
       "events": [
         {
           "action": "flux",

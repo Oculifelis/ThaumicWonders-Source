@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentMap;
@@ -21,6 +22,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -65,7 +68,7 @@ public final class EquipmentRules {
         ).apply(i, Armor::new));
 
         public ArmorMaterial material() {
-            return new ArmorMaterial(durability, defense, enchantment, BuiltInRegistries.SOUND_EVENT.get(sound).orElseThrow(),
+            return new ArmorMaterial(durability, defense, enchantment, equipSound(sound),
                     toughness, 0, TagKey.create(Registries.ITEM, repair), ResourceKey.create(EquipmentAssets.ROOT_ID, asset));
         }
 
@@ -79,7 +82,7 @@ public final class EquipmentRules {
             builder.set(DataComponents.ATTRIBUTE_MODIFIERS, material.createAttributes(slot));
             builder.set(DataComponents.ENCHANTABLE, new Enchantable(enchantment));
             builder.set(DataComponents.EQUIPPABLE, Equippable.builder(slot.getSlot()).setEquipSound(material.equipSound()).setAsset(material.assetId()).build());
-            builder.set(DataComponents.REPAIRABLE, new Repairable(registries.lookupOrThrow(Registries.ITEM).getOrThrow(material.repairIngredient())));
+            repairable(builder, registries, material.repairIngredient());
         }
     }
 
@@ -105,7 +108,7 @@ public final class EquipmentRules {
         void apply(DataComponentMap.Builder builder, HolderLookup.Provider registries) {
             builder.set(DataComponents.MAX_DAMAGE, durability);
             builder.set(DataComponents.ENCHANTABLE, new Enchantable(enchantment));
-            builder.set(DataComponents.REPAIRABLE, new Repairable(registries.lookupOrThrow(Registries.ITEM).getOrThrow(TagKey.create(Registries.ITEM, repair))));
+            repairable(builder, registries, TagKey.create(Registries.ITEM, repair));
             builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder().add(Attributes.ATTACK_DAMAGE,
                     new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, attackDamage + damageBonus, AttributeModifier.Operation.ADD_VALUE),
                     EquipmentSlotGroup.MAINHAND).add(Attributes.ATTACK_SPEED,
@@ -120,6 +123,23 @@ public final class EquipmentRules {
     public static final Sword VOIDFLAME = bundled(SWORDS, "voidflame", Sword.CODEC);
 
     private EquipmentRules() {
+    }
+
+    /** A pack's sound id that names nothing is logged and the plain equip sound used: an error here would stop the world loading. */
+    public static Holder<SoundEvent> equipSound(Identifier id) {
+        Optional<Holder.Reference<SoundEvent>> found = BuiltInRegistries.SOUND_EVENT.get(id);
+        if (found.isEmpty()) {
+            ThaumicWonders.LOG.error("Armor material names the unknown equip sound {}, using the default one", id);
+            return SoundEvents.ARMOR_EQUIP_GENERIC;
+        }
+        return found.get();
+    }
+
+    /** As with the sound: an unknown repair tag is logged and the item keeps the repair items it was registered with. */
+    public static void repairable(DataComponentMap.Builder builder, HolderLookup.Provider registries, TagKey<Item> tag) {
+        registries.lookupOrThrow(Registries.ITEM).get(tag).ifPresentOrElse(
+                items -> builder.set(DataComponents.REPAIRABLE, new Repairable(items)),
+                () -> ThaumicWonders.LOG.error("Gear material names the unknown repair tag {}, keeping the default one", tag.location()));
     }
 
     private static <T> T bundled(ResourceKey<Registry<T>> key, String id, Codec<T> codec) {

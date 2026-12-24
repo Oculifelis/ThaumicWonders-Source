@@ -8,6 +8,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,6 +23,7 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.living.ArmorHurtEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -64,9 +66,13 @@ public final class GearEvents {
         if (instance == null) {
             return;
         }
+        AttributeModifier current = instance.getModifier(id);
         if (amount == 0.0) {
-            instance.removeModifier(id);
-        } else {
+            if (current != null) {
+                instance.removeModifier(id);
+            }
+        } else if (current == null || current.amount() != amount) {
+            // Only on a change: each update is sent to every player nearby.
             instance.addOrUpdateTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_VALUE));
         }
     }
@@ -102,14 +108,27 @@ public final class GearEvents {
         }
 
         // Void Fortress: magic is absorbed at defense/35 per piece, fire and explosions at defense/20 (a full set
-        // stops them, burning included) in place of plain armour; everything else goes through armour as usual.
+        // stops them, burning included), as the original's ISpecialArmor ratios; what is left then goes through all
+        // worn armour as usual, as Forge's armour calculation did after the ratios.
         float defense = voidFortressDefense(target);
         if (defense > 0) {
             if (source.is(Tags.DamageTypes.IS_MAGIC)) {
                 event.setAmount(event.getAmount() * (1.0F - Math.min(1.0F, defense / 35.0F)));
             } else if (source.is(DamageTypeTags.IS_FIRE) || source.is(DamageTypeTags.IS_EXPLOSION)) {
                 event.setAmount(event.getAmount() * (1.0F - Math.min(1.0F, defense / 20.0F)));
-                event.addReductionModifier(DamageContainer.Reduction.ARMOR, (container, reduction) -> 0.0F);
+            }
+        }
+    }
+
+    /** As the original's damageArmor: falls never wear Void Fortress pieces (should a pack let falls hit armour). */
+    @SubscribeEvent
+    public static void armorHurt(ArmorHurtEvent event) {
+        if (!event.getDamageSource().is(DamageTypes.FALL)) {
+            return;
+        }
+        for (EquipmentSlot slot : event.getArmorMap().keySet()) {
+            if (GearContent.isVoidFortress(event.getArmorItemStack(slot))) {
+                event.setNewDamage(slot, 0.0F);
             }
         }
     }

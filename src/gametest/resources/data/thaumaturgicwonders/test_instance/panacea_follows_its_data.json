@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "thaumaturgicwonders:panacea_follows_its_data",
+  "environment": "minecraft:default",
+  "structure": "minecraft:empty",
+  "max_ticks": 20
+}

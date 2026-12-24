@@ -1,21 +1,30 @@
 {
   "values": {
     "thaumaturgicwonders:corruption_avatar": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "eldritch"
+        }
+      ],
       "peaceful": {
         "limit": 0,
         "prime_rolls": 0
       },
       "easy": {
         "limit": 1,
-        "prime_rolls": 0
+        "prime_rolls": 0,
+        "reserve": 50.0
       },
       "normal": {
         "limit": 2,
-        "prime_rolls": 1
+        "prime_rolls": 1,
+        "reserve": 100.0
       },
       "hard": {
         "limit": 4,
-        "prime_rolls": 2
+        "prime_rolls": 2,
+        "reserve": 200.0
       }
     }
   }

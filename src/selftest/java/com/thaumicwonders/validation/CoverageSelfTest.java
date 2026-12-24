@@ -209,6 +209,10 @@ public final class CoverageSelfTest {
             }
 
             JsonObject lang = json("assets/" + MOD + "/lang/en_us.json");
+            test("death messages", () -> {
+                for (String key : List.of("death.attack.primalDestroyerHunger", "death.attack.primalDestroyerHunger.player"))
+                    require(lang.has(key), "missing death message: " + key);
+            });
             for (Item item : items) test("item " + BuiltInRegistries.ITEM.getKey(item), () -> {
                 String key = item.getDescriptionId();
                 require(lang.has(key) && !lang.get(key).getAsString().isBlank() && !lang.get(key).getAsString().equals(key), "missing English name: " + key);

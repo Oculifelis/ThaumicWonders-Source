@@ -1,0 +1,13 @@
+{
+  "values": {
+    "thaumaturgicwonders:panacea": {
+      "cures_harmful": false,
+      "effects": [
+        {
+          "id": "minecraft:glowing",
+          "duration": 50
+        }
+      ]
+    }
+  }
+}

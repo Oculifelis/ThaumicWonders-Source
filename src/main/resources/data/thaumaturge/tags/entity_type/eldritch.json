@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicwonders:corruption_avatar"
+    {
+      "id": "thaumaturgicwonders:corruption_avatar",
+      "required": false
+    }
   ]
 }

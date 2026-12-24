@@ -19,7 +19,6 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -49,7 +48,6 @@ public final class GearClient {
         modBus.addListener(GearClient::layers);
         modBus.addListener(GearClient::renderers);
         modBus.addListener(GearClient::keys);
-        modBus.addListener(GearClient::itemProperties);
         modBus.addListener(GearClient::guiLayers);
         modBus.addListener(GearClient::clientExtensions);
         modBus.addListener(GearClient::clientSetup);
@@ -72,10 +70,6 @@ public final class GearClient {
         event.registerCategory(CATEGORY);
         event.register(CARPET_FORWARD);
         event.register(CARPET_BACKWARD);
-    }
-
-    private static void itemProperties(RegisterRangeSelectItemModelPropertyEvent event) {
-        event.register(ThaumicWonders.id("pull"), BowPullProperty.CODEC);
     }
 
     private static void guiLayers(RegisterGuiLayersEvent event) {

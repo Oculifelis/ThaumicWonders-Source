@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicwonders:bone_bow"
+    {
+      "id": "thaumaturgicwonders:bone_bow",
+      "required": false
+    }
   ]
 }

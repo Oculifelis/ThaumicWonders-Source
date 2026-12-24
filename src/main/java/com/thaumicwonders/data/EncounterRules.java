@@ -77,10 +77,12 @@ public final class EncounterRules {
         }
     }
 
-    public record Seeds(int limit, int primeRolls) {
+    /** reserve: flux each new seed starts with for growth (the original's seed boost). */
+    public record Seeds(int limit, int primeRolls, float reserve) {
         static final Codec<Seeds> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.intRange(0, Integer.MAX_VALUE).fieldOf("limit").forGetter(Seeds::limit),
-                Codec.intRange(0, 10).fieldOf("prime_rolls").forGetter(Seeds::primeRolls)
+                Codec.intRange(0, 10).fieldOf("prime_rolls").forGetter(Seeds::primeRolls),
+                Codec.floatRange(0.0F, 100000.0F).optionalFieldOf("reserve", 0.0F).forGetter(Seeds::reserve)
         ).apply(i, Seeds::new));
     }
 

@@ -42,6 +42,7 @@
   "card.induced_madness.name": "Вызванное Безумие",
   "card.induced_madness.text": "Alien thoughts projected by the Madness Engine tear at your psyche, but a precious few contain hints at deeper truths.  You gain 20 to 25 Eldritch progress, 1 inspiration, and a bonus draw.  You also gain Warp.",
   "death.attack.primalDestroyerHunger": "%s был поглощен своим Первобытным Разрушителем",
+  "death.attack.primalDestroyerHunger.player": "%1$s был поглощен своим Первобытным Разрушителем в бою с %2$s",
   "enchantment.special.sapgreat": "Большее Истощение",
   "enchantment.special.voidflame": "Пламя Пустоты",
   "enchantment.special.warpshell": "Панцирь Искажения",

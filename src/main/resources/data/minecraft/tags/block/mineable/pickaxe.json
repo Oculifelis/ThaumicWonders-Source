@@ -1,30 +1,105 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicwonders:alkahest_vat",
-    "thaumaturgicwonders:catalyzation_chamber",
-    "thaumaturgicwonders:coalescence_matrix",
-    "thaumaturgicwonders:coalescence_matrix_precursor",
-    "thaumaturgicwonders:creative_essentia_jar",
-    "thaumaturgicwonders:dimensional_ripper",
-    "thaumaturgicwonders:everburning_urn",
-    "thaumaturgicwonders:flux_capacitor",
-    "thaumaturgicwonders:flux_distiller",
-    "thaumaturgicwonders:inspiration_engine",
-    "thaumaturgicwonders:madness_engine",
-    "thaumaturgicwonders:meteorb",
-    "thaumaturgicwonders:ore_diviner",
-    "thaumaturgicwonders:placeholder_adv_alch_construct",
-    "thaumaturgicwonders:placeholder_arcane_stone",
-    "thaumaturgicwonders:placeholder_obsidian",
-    "thaumaturgicwonders:placeholder_thaumium_block",
-    "thaumaturgicwonders:placeholder_void_metal_block",
-    "thaumaturgicwonders:portal_anchor",
-    "thaumaturgicwonders:portal_generator",
-    "thaumaturgicwonders:primordial_accelerator",
-    "thaumaturgicwonders:primordial_accelerator_terminus",
-    "thaumaturgicwonders:primordial_accelerator_tunnel",
-    "thaumaturgicwonders:primordial_accretion_chamber",
-    "thaumaturgicwonders:void_beacon"
+    {
+      "id": "thaumaturgicwonders:alkahest_vat",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:catalyzation_chamber",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:coalescence_matrix",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:coalescence_matrix_precursor",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:creative_essentia_jar",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:dimensional_ripper",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:everburning_urn",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:flux_capacitor",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:flux_distiller",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:inspiration_engine",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:madness_engine",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:meteorb",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:ore_diviner",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:placeholder_adv_alch_construct",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:placeholder_arcane_stone",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:placeholder_obsidian",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:placeholder_thaumium_block",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:placeholder_void_metal_block",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:portal_anchor",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:portal_generator",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:primordial_accelerator",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:primordial_accelerator_terminus",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:primordial_accelerator_tunnel",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:primordial_accretion_chamber",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:void_beacon",
+      "required": false
+    }
   ]
 }

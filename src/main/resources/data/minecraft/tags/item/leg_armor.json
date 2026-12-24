@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicwonders:void_fortress_legs"
+    {
+      "id": "thaumaturgicwonders:void_fortress_legs",
+      "required": false
+    }
   ]
 }

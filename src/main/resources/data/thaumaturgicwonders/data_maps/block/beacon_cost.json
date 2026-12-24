@@ -1,11 +1,19 @@
 {
   "values": {
-    "thaumaturgicwonders:void_beacon": [
-      20,
-      10,
-      5,
-      2,
-      1
-    ]
+    "thaumaturgicwonders:void_beacon": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "devices"
+        }
+      ],
+      "neoforge:value": [
+        20,
+        10,
+        5,
+        2,
+        1
+      ]
+    }
   }
 }

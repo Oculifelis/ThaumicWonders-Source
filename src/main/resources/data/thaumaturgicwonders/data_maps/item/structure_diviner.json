@@ -1,6 +1,12 @@
 {
   "values": {
     "thaumaturgicwonders:structure_diviner": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "devices"
+        }
+      ],
       "search_radius": 100,
       "targets": [
         {

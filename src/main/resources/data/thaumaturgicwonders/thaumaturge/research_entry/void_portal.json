@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "eldritch"
+    }
+  ],
   "category": "thaumaturgicwonders:thaumic_wonders",
   "name": "thaumaturgicwonders.research.void_portal.title",
   "parents": [

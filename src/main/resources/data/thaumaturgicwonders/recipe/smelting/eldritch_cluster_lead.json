@@ -1,10 +1,4 @@
 {
-  "type": "thaumaturgicwonders:tag_smelting",
-  "ingredient": "thaumaturgicwonders:eldritch_cluster_lead",
-  "result_tag": "c:ingots/lead",
-  "count": 3,
-  "experience": 1.0,
-  "cookingtime": 200,
   "neoforge:conditions": [
     {
       "type": "neoforge:not",
@@ -12,6 +6,16 @@
         "type": "neoforge:tag_empty",
         "tag": "c:ingots/lead"
       }
+    },
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "primordial"
     }
-  ]
+  ],
+  "type": "thaumaturgicwonders:tag_smelting",
+  "ingredient": "thaumaturgicwonders:eldritch_cluster_lead",
+  "result_tag": "c:ingots/lead",
+  "count": 3,
+  "experience": 1.0,
+  "cookingtime": 200
 }

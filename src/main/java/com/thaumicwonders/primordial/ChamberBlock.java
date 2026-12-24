@@ -15,7 +15,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -149,21 +148,31 @@ public class ChamberBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void destroy(LevelAccessor level, BlockPos pos, BlockState state) {
-        super.destroy(level, pos, state);
-        if (!level.isClientSide()) {
-            destroyChamber(level, pos, state, pos);
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
+        destroyChamber(level, pos, state, pos);
+    }
+
+    /** Set while destroyChamber replaces blocks, so their own removal does not start it again. */
+    private static boolean tearingDown;
+
+    /**
+     * Takes the multiblock apart; {@code broken} is the block being removed, left alone. Runs from the removal of the
+     * chamber or any placeholder, whatever removed it (player, explosion, block breaker), once per chamber.
+     */
+    static void destroyChamber(LevelAccessor level, BlockPos chamberPos, BlockState chamberState, BlockPos broken) {
+        if (tearingDown) {
+            return;
+        }
+        tearingDown = true;
+        try {
+            tearDown(level, chamberPos, chamberState, broken);
+        } finally {
+            tearingDown = false;
         }
     }
 
-    @Override
-    public void wasExploded(ServerLevel level, BlockPos pos, Explosion explosion) {
-        super.wasExploded(level, pos, explosion);
-        destroyChamber(level, pos, Blocks.AIR.defaultBlockState(), pos);
-    }
-
-    /** Takes the multiblock apart; {@code broken} is the block being broken, left alone. */
-    static void destroyChamber(LevelAccessor level, BlockPos chamberPos, BlockState chamberState, BlockPos broken) {
+    private static void tearDown(LevelAccessor level, BlockPos chamberPos, BlockState chamberState, BlockPos broken) {
         for (BlockPos p : BlockPos.betweenClosed(chamberPos.offset(-1, -1, -1), chamberPos.offset(1, 1, 1))) {
             if (p.equals(broken)) {
                 continue;
@@ -180,7 +189,10 @@ public class ChamberBlock extends BaseEntityBlock {
             }
         }
         Block quicksilver = BuiltInRegistries.BLOCK.getValue(com.thaumicwonders.ThaumicWonders.id("fluid_quicksilver"));
-        level.setBlock(chamberPos, (quicksilver == Blocks.AIR ? Blocks.WATER : quicksilver).defaultBlockState(), Block.UPDATE_ALL);
+        BlockState centre = level.getBlockState(chamberPos);
+        if (centre.isAir() || centre.getBlock() instanceof ChamberBlock) {
+            level.setBlock(chamberPos, (quicksilver == Blocks.AIR ? Blocks.WATER : quicksilver).defaultBlockState(), Block.UPDATE_ALL);
+        }
     }
 
     @Override

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicwonders:void_fortress_chest"
+    {
+      "id": "thaumaturgicwonders:void_fortress_chest",
+      "required": false
+    }
   ]
 }

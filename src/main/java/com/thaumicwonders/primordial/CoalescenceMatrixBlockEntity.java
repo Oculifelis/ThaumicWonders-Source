@@ -70,6 +70,9 @@ public class CoalescenceMatrixBlockEntity extends DeviceBlockEntity implements I
     }
 
     private void decrementProgress(int amount) {
+        if (progress <= 0 && charge() <= 0) {
+            return;
+        }
         progress -= amount;
         if (progress < 0 && charge() > 0) {
             setCharge(charge() - 1);
@@ -185,6 +188,12 @@ public class CoalescenceMatrixBlockEntity extends DeviceBlockEntity implements I
         if (charge() < CoalescenceMatrixBlock.MAX_CHARGE || !(level instanceof ServerLevel server)) {
             return true;
         }
+        java.util.Optional<net.minecraft.world.entity.EntityType<?>> avatarType =
+                BuiltInRegistries.ENTITY_TYPE.getOptional(ThaumicWonders.id("corruption_avatar"));
+        if (avatarType.isEmpty()) {
+            ThaumicWonders.LOG.warn("Coalescence Matrix at {}: no thaumaturgicwonders:corruption_avatar entity registered", pos);
+            return true;
+        }
         List<BlockPos> pillars = pillars(1);
         int color = Aspects.resolve(server, TTAspects.VITIUM).value().color();
         Vec3 here = new Vec3(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5);
@@ -197,13 +206,11 @@ public class CoalescenceMatrixBlockEntity extends DeviceBlockEntity implements I
         for (BlockPos p : pillars) {
             server.explode(null, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 2.0F, Level.ExplosionInteraction.BLOCK);
         }
-        BuiltInRegistries.ENTITY_TYPE.getOptional(ThaumicWonders.id("corruption_avatar")).ifPresentOrElse(type -> {
-            Entity avatar = type.create(server, EntitySpawnReason.TRIGGERED);
-            if (avatar != null) {
-                avatar.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, server.getRandom().nextFloat() * 360.0F, 0.0F);
-                server.addFreshEntity(avatar);
-            }
-        }, () -> ThaumicWonders.LOG.warn("Coalescence Matrix at {}: no thaumaturgicwonders:corruption_avatar entity registered", pos));
+        Entity avatar = avatarType.get().create(server, EntitySpawnReason.TRIGGERED);
+        if (avatar != null) {
+            avatar.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, server.getRandom().nextFloat() * 360.0F, 0.0F);
+            server.addFreshEntity(avatar);
+        }
         return true;
     }
 

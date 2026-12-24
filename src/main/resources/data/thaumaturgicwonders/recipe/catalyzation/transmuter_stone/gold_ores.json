@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "primordial"
+    }
+  ],
   "type": "thaumaturgicwonders:catalyzation",
   "stone": "thaumaturgicwonders:transmuter_stone",
   "input": "#c:ores/gold",

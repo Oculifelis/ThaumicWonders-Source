@@ -1,6 +1,7 @@
 package com.thaumicwonders.primordial;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
@@ -33,12 +34,14 @@ import net.minecraft.world.level.Level;
  * operation, whatever the output count.
  */
 public final class CatalyzationRecipe implements Recipe<CatalyzationRecipe.Input> {
-    public static final MapCodec<CatalyzationRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+    public static final MapCodec<CatalyzationRecipe> MAP_CODEC = RecordCodecBuilder.<CatalyzationRecipe>mapCodec(i -> i.group(
             Ingredient.CODEC.fieldOf("stone").forGetter(r -> r.stone),
             Ingredient.CODEC.fieldOf("input").forGetter(r -> r.input),
             ItemStackTemplate.CODEC.optionalFieldOf("result").forGetter(r -> r.result),
             TagKey.codec(Registries.ITEM).optionalFieldOf("result_tag").forGetter(r -> r.resultTag),
-            Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(r -> r.count)).apply(i, CatalyzationRecipe::new));
+            Codec.intRange(1, 64).optionalFieldOf("count", 1).forGetter(r -> r.count)).<CatalyzationRecipe>apply(i, CatalyzationRecipe::new))
+            .validate(r -> r.result.isEmpty() && r.resultTag.isEmpty()
+                    ? DataResult.error(() -> "A catalyzation recipe needs result or result_tag") : DataResult.success(r));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, CatalyzationRecipe> STREAM_CODEC = StreamCodec.composite(
             Ingredient.CONTENTS_STREAM_CODEC, r -> r.stone,

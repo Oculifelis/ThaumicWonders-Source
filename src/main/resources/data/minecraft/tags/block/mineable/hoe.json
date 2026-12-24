@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicwonders:meaty_orb"
+    {
+      "id": "thaumaturgicwonders:meaty_orb",
+      "required": false
+    }
   ]
 }

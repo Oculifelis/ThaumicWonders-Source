@@ -38,7 +38,8 @@ public final class FluxExplosion {
         }
     }
 
-    static void onDetonate(ExplosionEvent.Detonate event) {
+    /** Listened for while alchemy (Hexamite, flux tanks) or eldritch (the Avatar's flux fireballs) is on. */
+    public static void onDetonate(ExplosionEvent.Detonate event) {
         Boolean causesFlux = CURRENT.get();
         if (causesFlux == null) {
             return;

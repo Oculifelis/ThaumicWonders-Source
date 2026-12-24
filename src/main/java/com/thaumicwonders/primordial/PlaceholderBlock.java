@@ -8,9 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
@@ -100,20 +98,8 @@ public class PlaceholderBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void destroy(LevelAccessor level, BlockPos pos, BlockState state) {
-        super.destroy(level, pos, state);
-        if (level.isClientSide()) {
-            return;
-        }
-        BlockPos chamber = findChamber(level, pos);
-        if (chamber != null) {
-            ChamberBlock.destroyChamber(level, chamber, level.getBlockState(chamber), pos);
-        }
-    }
-
-    @Override
-    public void wasExploded(ServerLevel level, BlockPos pos, Explosion explosion) {
-        super.wasExploded(level, pos, explosion);
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
         BlockPos chamber = findChamber(level, pos);
         if (chamber != null) {
             ChamberBlock.destroyChamber(level, chamber, level.getBlockState(chamber), pos);

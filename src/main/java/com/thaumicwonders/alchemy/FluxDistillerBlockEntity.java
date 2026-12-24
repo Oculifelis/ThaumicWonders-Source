@@ -97,6 +97,11 @@ public class FluxDistillerBlockEntity extends AlchemyBlockEntity implements IEss
     }
 
     @Override
+    public int spaceFor(Holder<IAspect> type, Direction face) {
+        return 0;
+    }
+
+    @Override
     public @Nullable Holder<IAspect> getEssentiaType(@Nullable Direction face) {
         return vitium();
     }

@@ -13,7 +13,10 @@ import com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities;
 import com.leclowndu93150.thaumaturge.registry.TTBlocks;
 import com.thaumicwonders.ThaumicWonders;
 import com.thaumicwonders.TWRegistry;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -31,6 +34,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -39,6 +43,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -53,9 +58,9 @@ public final class AlchemyContent {
     private AlchemyContent() {
     }
 
-    // The original's BlockTileTW: hardness 2, resistance 20 (modern 12); BlockTW for the capacitor: 1.5 / 2.
+    // The original's BlockTileTW: hardness 2, resistance 20 (modern 12), drops with any tool; BlockTW for the capacitor: 1.5 / 2.
     private static Block.Properties device(Block.Properties p) {
-        return p.mapColor(MapColor.STONE).strength(2.0F, 12.0F).sound(SoundType.STONE).requiresCorrectToolForDrops();
+        return p.mapColor(MapColor.STONE).strength(2.0F, 12.0F).sound(SoundType.STONE);
     }
 
     // ---- Everburning Urn ------------------------------------------------------------------------------------------
@@ -67,7 +72,7 @@ public final class AlchemyContent {
     // ---- Creative Essentia Jar ------------------------------------------------------------------------------------
     public static final DeferredBlock<CreativeEssentiaJarBlock> CREATIVE_ESSENTIA_JAR = TWRegistry.block("creative_essentia_jar",
             CreativeEssentiaJarBlock::new, p -> p.mapColor(MapColor.NONE).strength(0.3F).sound(SoundType.GLASS).noOcclusion(),
-            CreativeEssentiaJarItem::new, p -> p.rarity(Rarity.EPIC));
+            CreativeEssentiaJarItem::new, p -> p);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CreativeEssentiaJarBlockEntity>> CREATIVE_ESSENTIA_JAR_BE =
             BLOCK_ENTITIES.register("creative_essentia_jar", () -> new BlockEntityType<>(CreativeEssentiaJarBlockEntity::new, CREATIVE_ESSENTIA_JAR.get()));
 
@@ -92,20 +97,20 @@ public final class AlchemyContent {
 
     // ---- Disjunction Cloth ----------------------------------------------------------------------------------------
     public static final DeferredItem<Item> DISJUNCTION_CLOTH = TWRegistry.item("disjunction_cloth", Item::new,
-            p -> p.durability(50).rarity(Rarity.UNCOMMON));
+            p -> p.durability(50));
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<DisenchantRecipe>> DISENCHANT =
             RECIPE_SERIALIZERS.register("disenchant", () -> DisenchantRecipe.SERIALIZER);
 
     // ---- Panacea --------------------------------------------------------------------------------------------------
     private static final FoodProperties PANACEA_FOOD = new FoodProperties.Builder().nutrition(6).saturationModifier(1.8F).alwaysEdible().build();
-    public static final DeferredItem<PanaceaItem> PANACEA = TWRegistry.item("panacea", p -> new PanaceaItem(false, p),
+    public static final DeferredItem<PanaceaItem> PANACEA = TWRegistry.item("panacea", PanaceaItem::new,
             p -> p.rarity(Rarity.RARE).food(PANACEA_FOOD, Consumables.DEFAULT_FOOD));
-    public static final DeferredItem<PanaceaItem> ENCHANTED_PANACEA = TWRegistry.item("enchanted_panacea", p -> new PanaceaItem(true, p),
+    public static final DeferredItem<PanaceaItem> ENCHANTED_PANACEA = TWRegistry.item("enchanted_panacea", PanaceaItem::new,
             p -> p.rarity(Rarity.EPIC).food(PANACEA_FOOD, Consumables.DEFAULT_FOOD).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
     // ---- Lethe Water ----------------------------------------------------------------------------------------------
     public static final DeferredItem<LetheWaterItem> LETHE_WATER = TWRegistry.item("lethe_water", LetheWaterItem::new,
-            p -> p.rarity(Rarity.UNCOMMON).stacksTo(16).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+            p -> p.rarity(Rarity.UNCOMMON).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
     // ---- Alkahest Vat ---------------------------------------------------------------------------------------------
     public static final DeferredBlock<AlkahestVatBlock> ALKAHEST_VAT = TWRegistry.block("alkahest_vat", AlkahestVatBlock::new,
@@ -163,8 +168,24 @@ public final class AlchemyContent {
 
     public static void init(IEventBus modBus) {
         modBus.addListener(AlchemyContent::capabilities);
-        NeoForge.EVENT_BUS.addListener(FluxExplosion::onDetonate);
+        modBus.addListener(AlchemyContent::commonSetup);
         NeoForge.EVENT_BUS.addListener(AlchemyContent::onCrafted);
+    }
+
+    /** Dispensers pour the quicksilver bucket out, as they did the original's (a Forge universal bucket). */
+    private static void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> DispenserBlock.registerBehavior(QUICKSILVER_BUCKET.get(), new DefaultDispenseItemBehavior() {
+            private final DefaultDispenseItemBehavior drop = new DefaultDispenseItemBehavior();
+
+            @Override
+            protected ItemStack execute(BlockSource source, ItemStack stack) {
+                BlockPos target = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
+                if (QUICKSILVER_BUCKET.get().emptyContents(null, source.level(), target, null, stack)) {
+                    return consumeWithRemainder(source, stack, new ItemStack(Items.BUCKET));
+                }
+                return drop.dispense(source, stack);
+            }
+        }));
     }
 
     private static void capabilities(RegisterCapabilitiesEvent event) {

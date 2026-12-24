@@ -169,7 +169,7 @@ if (project.hasProperty('selftest')) {
             doLast {
                 if (!result.isFile()) throw new GradleException("Missing ${mode} result")
                 def checks = new groovy.json.JsonSlurper().parse(result)
-                if (checks.failed != 0 || checks.counts.packRuleGroups != 10) {
+                if (checks.failed != 0 || checks.counts.packRuleGroups != 11) {
                     throw new GradleException("${mode} rules: ${checks.errors}, ${checks.counts}")
                 }
             }
