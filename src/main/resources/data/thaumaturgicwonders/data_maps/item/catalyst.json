@@ -1,14 +1,32 @@
 {
   "values": {
     "thaumaturgicwonders:alchemist_stone": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
       "flux_roll": 50,
       "sparkle": "thaumaturge:ordo"
     },
     "thaumaturgicwonders:transmuter_stone": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
       "flux_roll": 33,
       "sparkle": "thaumaturge:permutatio"
     },
     "thaumaturgicwonders:alienist_stone": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
       "flux_roll": 10,
       "sparkle": "thaumaturge:vitium"
     }

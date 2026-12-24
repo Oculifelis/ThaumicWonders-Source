@@ -1,5 +1,6 @@
 package com.thaumicwonders.client;
 
+import com.thaumicwonders.TWConfig;
 import com.thaumicwonders.ThaumicWonders;
 import com.thaumicwonders.alchemy.AlchemyContent;
 import com.thaumicwonders.devices.DevicesContent;
@@ -34,19 +35,25 @@ public final class TWItemProperties {
 
     private static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            ItemProperties.register(DevicesContent.STRUCTURE_DIVINER.get(), ThaumicWonders.id("angle"),
-                    new CompassItemPropertyFunction((level, stack, entity) -> {
-                        LodestoneTracker tracker = stack.get(DataComponents.LODESTONE_TRACKER);
-                        return tracker == null ? null : tracker.target().orElse(null);
-                    }));
-            ItemProperties.register(DevicesContent.TIMEWINDER.get(), ThaumicWonders.id("time"), TWItemProperties::time);
-            ItemProperties.register(GearContent.FLYING_CARPET.get(), ThaumicWonders.id("dye"), (stack, level, living, seed) -> {
-                DyeColor dye = stack.get(GearContent.DYE.get());
-                return dye == null ? -1.0F : dye.getId() / 16.0F;
-            });
-            ClampedItemPropertyFunction charge = (stack, level, living, seed) -> charge(stack) / 10.0F;
-            ItemProperties.register(AlchemyContent.FLUX_CAPACITOR.get().asItem(), ThaumicWonders.id("charge"), charge);
-            ItemProperties.register(AlchemyContent.FLUX_DISTILLER.get().asItem(), ThaumicWonders.id("charge"), charge);
+            if (TWConfig.Group.DEVICES.on()) {
+                ItemProperties.register(DevicesContent.STRUCTURE_DIVINER.get(), ThaumicWonders.id("angle"),
+                        new CompassItemPropertyFunction((level, stack, entity) -> {
+                            LodestoneTracker tracker = stack.get(DataComponents.LODESTONE_TRACKER);
+                            return tracker == null ? null : tracker.target().orElse(null);
+                        }));
+                ItemProperties.register(DevicesContent.TIMEWINDER.get(), ThaumicWonders.id("time"), TWItemProperties::time);
+            }
+            if (TWConfig.Group.GEAR.on()) {
+                ItemProperties.register(GearContent.FLYING_CARPET.get(), ThaumicWonders.id("dye"), (stack, level, living, seed) -> {
+                    DyeColor dye = stack.get(GearContent.DYE.get());
+                    return dye == null ? -1.0F : dye.getId() / 16.0F;
+                });
+            }
+            if (TWConfig.Group.ALCHEMY.on()) {
+                ClampedItemPropertyFunction charge = (stack, level, living, seed) -> charge(stack) / 10.0F;
+                ItemProperties.register(AlchemyContent.FLUX_CAPACITOR.get().asItem(), ThaumicWonders.id("charge"), charge);
+                ItemProperties.register(AlchemyContent.FLUX_DISTILLER.get().asItem(), ThaumicWonders.id("charge"), charge);
+            }
         });
     }
 

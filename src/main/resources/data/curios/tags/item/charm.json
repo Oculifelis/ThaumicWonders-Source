@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicwonders:cleansing_charm"
+    {
+      "id": "thaumaturgicwonders:cleansing_charm",
+      "required": false
+    }
   ]
 }

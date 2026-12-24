@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicwonders:night_vision_goggles"
+    {
+      "id": "thaumaturgicwonders:night_vision_goggles",
+      "required": false
+    }
   ]
 }

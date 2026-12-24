@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "primordial"
+    },
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "eldritch"
+    }
+  ],
   "type": "minecraft:block",
   "pools": [
     {

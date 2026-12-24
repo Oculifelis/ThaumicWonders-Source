@@ -1,4 +1,17 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ores/silver"
+      }
+    },
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "primordial"
+    }
+  ],
   "type": "thaumaturgicwonders:catalyzation",
   "stone": {
     "item": "thaumaturgicwonders:alienist_stone"
@@ -8,14 +21,5 @@
   },
   "result": {
     "id": "thaumaturgicwonders:eldritch_cluster_silver"
-  },
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:ores/silver"
-      }
-    }
-  ]
+  }
 }

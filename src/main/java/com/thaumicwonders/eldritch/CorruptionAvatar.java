@@ -157,12 +157,17 @@ public class CorruptionAvatar extends EntityThaumaturgeBoss implements RangedAtt
         return Aspects.resolve(level, TTAspects.VITIUM).value().color();
     }
 
-    /** Taint seeds: at most 1 / 2 / 4 within 16 blocks by difficulty, primes 0% / 10% / 20% of the time. */
+    /**
+     * Taint seeds: at most 1 / 2 / 4 within 16 blocks by difficulty, primes 0% / 10% / 20% of the time, each starting
+     * with 50 / 100 / 200 flux in its growth reserve (the original's seed boost).
+     */
     private void sowSeed(ServerLevel level) {
         var rule = seedRule(level.getDifficulty());
         if (rule == null || rule.limit() == 0) return;
         List<AbstractTaintSeed> seeds = level.getEntitiesOfClass(AbstractTaintSeed.class, getBoundingBox().inflate(16.0));
         if (seeds.size() >= rule.limit()) {
+            // Full: count again in a second, not on every tick.
+            seedCooldown -= 20;
             return;
         }
         RandomSource r = getRandom();
@@ -170,6 +175,9 @@ public class CorruptionAvatar extends EntityThaumaturgeBoss implements RangedAtt
         Mob seed = (prime ? TTEntities.TAINT_SEED_PRIME.get() : TTEntities.TAINT_SEED.get()).create(level);
         if (seed == null) {
             return;
+        }
+        if (seed instanceof AbstractTaintSeed taintSeed) {
+            taintSeed.setTaintReserve(rule.reserve());
         }
         seed.moveTo((int) (getX() + r.nextGaussian() * 5.0) + 0.5, (int) (getY() + r.nextGaussian() * 5.0),
                 (int) (getZ() + r.nextGaussian() * 5.0) + 0.5, r.nextInt(360), 0.0F);

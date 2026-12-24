@@ -68,7 +68,9 @@ public class TimewinderItem extends Item {
         if (!RechargeAccess.consumeCharge(stack, player, COST)) {
             return;
         }
-        long now = level.getDayTime();
+        // Only the overworld keeps the day time; other levels read it from there and ignore setDayTime.
+        ServerLevel overworld = level.getServer().overworld();
+        long now = overworld.getDayTime();
         long dayStart = now - Math.floorMod(now, 24000L);
         long target;
         if (targetPhase == 8) {
@@ -86,7 +88,7 @@ public class TimewinderItem extends Item {
             target = dayStart + days * 24000L + 13500L;
         }
         player.getCooldowns().addCooldown(stack.getItem(), COOLDOWN);
-        level.setDayTime(target);
+        overworld.setDayTime(target);
         AuraHelper.polluteAura(level, player.blockPosition(), 10.0F, true);
         Component used = Component.translatable("event.timewinder.used").withStyle(ChatFormatting.DARK_PURPLE);
         for (ServerPlayer p : level.getServer().getPlayerList().getPlayers()) {

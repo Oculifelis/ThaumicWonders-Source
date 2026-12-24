@@ -1,6 +1,7 @@
 package com.thaumicwonders.util;
 
 import com.mojang.serialization.Codec;
+import com.thaumicwonders.ThaumicWonders;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -29,7 +30,8 @@ public final class ValueOutput {
     }
 
     public <T> void store(String key, Codec<T> codec, T value) {
-        codec.encodeStart(ops, value).result().ifPresent(t -> tag.put(key, t));
+        codec.encodeStart(ops, value).resultOrPartial(error -> ThaumicWonders.LOG.error("Could not save all of '{}': {}", key, error))
+                .ifPresent(t -> tag.put(key, t));
     }
 
     public <T> void storeNullable(String key, Codec<T> codec, @Nullable T value) {

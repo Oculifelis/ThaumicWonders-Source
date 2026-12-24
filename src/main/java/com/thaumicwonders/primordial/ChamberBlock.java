@@ -14,7 +14,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -147,24 +146,26 @@ public class ChamberBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
-    @Override
-    public void destroy(LevelAccessor level, BlockPos pos, BlockState state) {
-        super.destroy(level, pos, state);
-        if (!level.isClientSide()) {
-            destroyChamber(level, pos, state, pos);
-        }
-    }
+    /** Set while destroyChamber replaces blocks, so their own removal does not start it again. */
+    private static boolean tearingDown;
 
-    @Override
-    public void wasExploded(Level level, BlockPos pos, Explosion explosion) {
-        super.wasExploded(level, pos, explosion);
-        if (!level.isClientSide()) {
-            destroyChamber(level, pos, Blocks.AIR.defaultBlockState(), pos);
-        }
-    }
-
-    /** Takes the multiblock apart; {@code broken} is the block being broken, left alone. */
+    /**
+     * Takes the multiblock apart; {@code broken} is the block being removed, left alone. Runs from the removal of the
+     * chamber or any placeholder, whatever removed it (player, explosion, block breaker), once per chamber.
+     */
     static void destroyChamber(LevelAccessor level, BlockPos chamberPos, BlockState chamberState, BlockPos broken) {
+        if (tearingDown) {
+            return;
+        }
+        tearingDown = true;
+        try {
+            tearDown(level, chamberPos, chamberState, broken);
+        } finally {
+            tearingDown = false;
+        }
+    }
+
+    private static void tearDown(LevelAccessor level, BlockPos chamberPos, BlockState chamberState, BlockPos broken) {
         for (BlockPos p : BlockPos.betweenClosed(chamberPos.offset(-1, -1, -1), chamberPos.offset(1, 1, 1))) {
             if (p.equals(broken)) {
                 continue;
@@ -181,7 +182,10 @@ public class ChamberBlock extends BaseEntityBlock {
             }
         }
         Block quicksilver = BuiltInRegistries.BLOCK.get(com.thaumicwonders.ThaumicWonders.id("fluid_quicksilver"));
-        level.setBlock(chamberPos, (quicksilver == Blocks.AIR ? Blocks.WATER : quicksilver).defaultBlockState(), Block.UPDATE_ALL);
+        BlockState centre = level.getBlockState(chamberPos);
+        if (centre.isAir() || centre.getBlock() instanceof ChamberBlock) {
+            level.setBlock(chamberPos, (quicksilver == Blocks.AIR ? Blocks.WATER : quicksilver).defaultBlockState(), Block.UPDATE_ALL);
+        }
     }
 
     @Override
@@ -190,6 +194,9 @@ public class ChamberBlock extends BaseEntityBlock {
             be.onBlockRemoved(pos, state);
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
+        if (!level.isClientSide() && !state.is(newState.getBlock())) {
+            destroyChamber(level, pos, state, pos);
+        }
     }
 
     @Override

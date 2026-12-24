@@ -102,7 +102,9 @@ public class PortalGeneratorBlockEntity extends DeviceBlockEntity implements IGo
         if (level == null) {
             return null;
         }
-        List<VoidPortal> portals = level.getEntitiesOfClass(VoidPortal.class, new AABB(worldPosition.above()));
+        // A portal is wider than its block, so a generator next door has its portal in this box too.
+        BlockPos up = worldPosition.above();
+        List<VoidPortal> portals = level.getEntitiesOfClass(VoidPortal.class, new AABB(up), portal -> portal.blockPosition().equals(up));
         return portals.isEmpty() ? null : portals.getFirst();
     }
 

@@ -1,12 +1,4 @@
 {
-  "type": "thaumaturgicwonders:catalyzation",
-  "stone": {
-    "item": "thaumaturgicwonders:transmuter_stone"
-  },
-  "input": {
-    "tag": "c:storage_blocks/copper"
-  },
-  "result_tag": "c:storage_blocks/tin",
   "neoforge:conditions": [
     {
       "type": "neoforge:not",
@@ -21,6 +13,18 @@
         "type": "neoforge:tag_empty",
         "tag": "c:storage_blocks/copper"
       }
+    },
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "primordial"
     }
-  ]
+  ],
+  "type": "thaumaturgicwonders:catalyzation",
+  "stone": {
+    "item": "thaumaturgicwonders:transmuter_stone"
+  },
+  "input": {
+    "tag": "c:storage_blocks/copper"
+  },
+  "result_tag": "c:storage_blocks/tin"
 }

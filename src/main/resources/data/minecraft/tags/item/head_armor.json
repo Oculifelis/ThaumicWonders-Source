@@ -1,7 +1,13 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicwonders:void_fortress_helm",
-    "thaumaturgicwonders:night_vision_goggles"
+    {
+      "id": "thaumaturgicwonders:void_fortress_helm",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:night_vision_goggles",
+      "required": false
+    }
   ]
 }

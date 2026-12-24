@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "thaumaturgicwonders:block/ore_diviner",
     "wool_colored_purple": "minecraft:block/purple_wool",

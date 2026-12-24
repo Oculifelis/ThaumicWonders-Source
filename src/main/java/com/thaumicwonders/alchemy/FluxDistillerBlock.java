@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -21,6 +22,12 @@ public class FluxDistillerBlock extends BaseEntityBlock {
     public FluxDistillerBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(CHARGE, 0));
+    }
+
+    /** On 1.21.1 a block with a block entity is invisible unless it says otherwise. */
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
     }
 
     @Override

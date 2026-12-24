@@ -2,6 +2,7 @@ package com.thaumicwonders.compat;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonParser;
+import com.thaumicwonders.TWConfig;
 import com.thaumicwonders.ThaumicWonders;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -37,26 +38,46 @@ public final class TWJeiPlugin implements IModPlugin {
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
+        if (!catalyzation()) {
+            return;
+        }
         registration.addRecipeCategories(new JeiKit.ConversionCategory(registration.getJeiHelpers().getGuiHelper(), CATALYZATION,
                 Component.translatable("jei.thaumaturgicwonders.catalyzation"), PrimordialContent.ALCHEMIST_STONE.get()));
     }
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        if (!catalyzation()) {
+            return;
+        }
         JeiKit.stations(registration, CATALYZATION, PrimordialContent.CATALYZATION_CHAMBER.get());
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
+        if (!TWConfig.Group.JEI.on()) {
+            return;
+        }
+        if (catalyzation()) {
+            catalyzationRecipes(registration);
+        }
+        for (String name : infoNames()) {
+            BuiltInRegistries.ITEM.getOptional(ThaumicWonders.id(name)).ifPresent(item ->
+                    registration.addIngredientInfo(item, Component.translatable("jei.thaumaturgicwonders.info." + name)));
+        }
+    }
+
+    /** The Catalyzation page needs JEI support on and the primordial group, which holds the chamber. */
+    private static boolean catalyzation() {
+        return TWConfig.Group.JEI.on() && TWConfig.Group.PRIMORDIAL.on();
+    }
+
+    private static void catalyzationRecipes(IRecipeRegistration registration) {
         registration.addRecipes(CATALYZATION, JeiKit.recipes(PrimordialContent.CATALYZATION_TYPE.get()).stream()
                 .map(h -> h.value()).filter(r -> !r.output().isEmpty())
                 .map(r -> JeiKit.Conversion.builder().in(stacks(r.input())).in(stacks(r.stone()))
                         .station(PrimordialContent.CATALYZATION_CHAMBER.get()).out(r.output()).build())
                 .toList());
-        for (String name : infoNames()) {
-            BuiltInRegistries.ITEM.getOptional(ThaumicWonders.id(name)).ifPresent(item ->
-                    registration.addIngredientInfo(item, Component.translatable("jei.thaumaturgicwonders.info." + name)));
-        }
     }
 
     private static List<ItemStack> stacks(Ingredient ingredient) {

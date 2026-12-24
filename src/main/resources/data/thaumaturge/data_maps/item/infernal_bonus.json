@@ -1,95 +1,167 @@
 {
   "replace": false,
   "values": {
-    "thaumaturgicwonders:eldritch_cluster_iron": [
-      {
-        "chance": 0.33,
-        "items": "#c:nuggets/iron"
-      },
-      {
-        "chance": 0.025,
-        "items": "thaumaturge:rare_earth"
-      }
-    ],
-    "thaumaturgicwonders:eldritch_cluster_gold": [
-      {
-        "chance": 0.33,
-        "items": "#c:nuggets/gold"
-      },
-      {
-        "chance": 0.025,
-        "items": "thaumaturge:rare_earth"
-      }
-    ],
-    "thaumaturgicwonders:eldritch_cluster_copper": [
-      {
-        "chance": 0.33,
-        "items": "#c:nuggets/copper"
-      },
-      {
-        "chance": 0.025,
-        "items": "thaumaturge:rare_earth"
-      }
-    ],
-    "thaumaturgicwonders:eldritch_cluster_tin": [
-      {
-        "chance": 0.33,
-        "items": "#c:nuggets/tin"
-      },
-      {
-        "chance": 0.025,
-        "items": "thaumaturge:rare_earth"
-      }
-    ],
-    "thaumaturgicwonders:eldritch_cluster_silver": [
-      {
-        "chance": 0.33,
-        "items": "#c:nuggets/silver"
-      },
-      {
-        "chance": 0.025,
-        "items": "thaumaturge:rare_earth"
-      }
-    ],
-    "thaumaturgicwonders:eldritch_cluster_lead": [
-      {
-        "chance": 0.33,
-        "items": "#c:nuggets/lead"
-      },
-      {
-        "chance": 0.025,
-        "items": "thaumaturge:rare_earth"
-      }
-    ],
-    "thaumaturgicwonders:eldritch_cluster_cinnabar": [
-      {
-        "chance": 0.33,
-        "items": "#c:nuggets/quicksilver"
-      },
-      {
-        "chance": 0.025,
-        "items": "thaumaturge:rare_earth"
-      }
-    ],
-    "thaumaturgicwonders:eldritch_cluster_quartz": [
-      {
-        "chance": 0.33,
-        "items": "#c:nuggets/quartz"
-      },
-      {
-        "chance": 0.025,
-        "items": "thaumaturge:rare_earth"
-      }
-    ],
-    "thaumaturgicwonders:eldritch_cluster_void": [
-      {
-        "chance": 0.33,
-        "items": "#c:nuggets/void_metal"
-      },
-      {
-        "chance": 0.025,
-        "items": "thaumaturge:rare_earth"
-      }
-    ]
+    "thaumaturgicwonders:eldritch_cluster_iron": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "chance": 0.33,
+          "items": "#c:nuggets/iron"
+        },
+        {
+          "chance": 0.025,
+          "items": "thaumaturge:rare_earth"
+        }
+      ]
+    },
+    "thaumaturgicwonders:eldritch_cluster_gold": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "chance": 0.33,
+          "items": "#c:nuggets/gold"
+        },
+        {
+          "chance": 0.025,
+          "items": "thaumaturge:rare_earth"
+        }
+      ]
+    },
+    "thaumaturgicwonders:eldritch_cluster_copper": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "chance": 0.33,
+          "items": "#c:nuggets/copper"
+        },
+        {
+          "chance": 0.025,
+          "items": "thaumaturge:rare_earth"
+        }
+      ]
+    },
+    "thaumaturgicwonders:eldritch_cluster_tin": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "chance": 0.33,
+          "items": "#c:nuggets/tin"
+        },
+        {
+          "chance": 0.025,
+          "items": "thaumaturge:rare_earth"
+        }
+      ]
+    },
+    "thaumaturgicwonders:eldritch_cluster_silver": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "chance": 0.33,
+          "items": "#c:nuggets/silver"
+        },
+        {
+          "chance": 0.025,
+          "items": "thaumaturge:rare_earth"
+        }
+      ]
+    },
+    "thaumaturgicwonders:eldritch_cluster_lead": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "chance": 0.33,
+          "items": "#c:nuggets/lead"
+        },
+        {
+          "chance": 0.025,
+          "items": "thaumaturge:rare_earth"
+        }
+      ]
+    },
+    "thaumaturgicwonders:eldritch_cluster_cinnabar": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "chance": 0.33,
+          "items": "#c:nuggets/quicksilver"
+        },
+        {
+          "chance": 0.025,
+          "items": "thaumaturge:rare_earth"
+        }
+      ]
+    },
+    "thaumaturgicwonders:eldritch_cluster_quartz": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "chance": 0.33,
+          "items": "#c:nuggets/quartz"
+        },
+        {
+          "chance": 0.025,
+          "items": "thaumaturge:rare_earth"
+        }
+      ]
+    },
+    "thaumaturgicwonders:eldritch_cluster_void": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
+      "neoforge:value": [
+        {
+          "chance": 0.33,
+          "items": "#c:nuggets/void_metal"
+        },
+        {
+          "chance": 0.025,
+          "items": "thaumaturge:rare_earth"
+        }
+      ]
+    }
   }
 }

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "primordial"
+    }
+  ],
   "type": "thaumaturge:crucible",
   "research": {
     "entry": "thaumaturgicwonders:transmuter_stone"

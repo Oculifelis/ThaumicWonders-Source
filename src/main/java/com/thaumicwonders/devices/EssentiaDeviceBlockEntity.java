@@ -138,6 +138,11 @@ public abstract class EssentiaDeviceBlockEntity extends DeviceBlockEntity implem
     }
 
     @Override
+    public int spaceFor(Holder<IAspect> type, Direction side) {
+        return side == null ? 0 : addEssentia(type, Integer.MAX_VALUE, side, true);
+    }
+
+    @Override
     public int getMinimumSuction() {
         return 0;
     }

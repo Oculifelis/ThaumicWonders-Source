@@ -1,6 +1,12 @@
 {
   "values": {
     "thaumaturgicwonders:meteorb": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "devices"
+        }
+      ],
       "tanks": [
         {
           "aspect": "thaumaturge:aer",
@@ -20,6 +26,12 @@
       ]
     },
     "thaumaturgicwonders:meaty_orb": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "devices"
+        }
+      ],
       "tanks": [
         {
           "aspect": "thaumaturge:victus",
@@ -39,6 +51,12 @@
       ]
     },
     "thaumaturgicwonders:primordial_accretion_chamber": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "primordial"
+        }
+      ],
       "tanks": [
         {
           "aspect": "thaumaturge:aer",
@@ -73,6 +91,12 @@
       ]
     },
     "thaumaturgicwonders:inspiration_engine": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "devices"
+        }
+      ],
       "tanks": [
         {
           "aspect": "thaumaturge:cognitio",
@@ -83,6 +107,12 @@
       "save_chance": 0.25
     },
     "thaumaturgicwonders:madness_engine": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "devices"
+        }
+      ],
       "tanks": [
         {
           "aspect": "thaumaturge:alienis",
@@ -93,6 +123,12 @@
       "save_chance": 0.35
     },
     "thaumaturgicwonders:dimensional_ripper": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "devices"
+        }
+      ],
       "tanks": [
         {
           "aspect": "thaumaturge:vitium",

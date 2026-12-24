@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "gear"
+    }
+  ],
   "category": "thaumaturgicwonders:thaumic_wonders",
   "name": "thaumaturgicwonders.research.night_vision_goggles.title",
   "parents": [

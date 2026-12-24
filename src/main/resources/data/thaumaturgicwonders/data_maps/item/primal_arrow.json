@@ -1,20 +1,44 @@
 {
   "values": {
     "thaumaturgicwonders:primal_arrow_air": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "gear"
+        }
+      ],
       "pierce_armor": true,
       "infinity_roll": 3
     },
     "thaumaturgicwonders:primal_arrow_earth": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "gear"
+        }
+      ],
       "damage_multiplier": 1.5,
       "infinity_roll": 3
     },
     "thaumaturgicwonders:primal_arrow_fire": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "gear"
+        }
+      ],
       "fire_damage": true,
       "ignite_seconds": 5,
       "burning_ignite_seconds": 10,
       "infinity_roll": 3
     },
     "thaumaturgicwonders:primal_arrow_water": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "gear"
+        }
+      ],
       "extinguish": true,
       "water_inertia": 0.99,
       "effects": [
@@ -27,6 +51,12 @@
       "infinity_roll": 3
     },
     "thaumaturgicwonders:primal_arrow_order": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "gear"
+        }
+      ],
       "damage_multiplier": 0.8,
       "pierce_armor": true,
       "effects": [
@@ -39,6 +69,12 @@
       "infinity_roll": 3
     },
     "thaumaturgicwonders:primal_arrow_entropy": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "gear"
+        }
+      ],
       "damage_multiplier": 0.8,
       "effects": [
         {

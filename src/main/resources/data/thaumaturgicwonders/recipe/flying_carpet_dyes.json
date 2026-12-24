@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "gear"
+    }
+  ],
   "type": "thaumaturgicwonders:flying_carpet_dyes",
   "category": "misc"
 }

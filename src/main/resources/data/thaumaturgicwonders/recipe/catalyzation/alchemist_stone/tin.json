@@ -1,4 +1,17 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ores/tin"
+      }
+    },
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "primordial"
+    }
+  ],
   "type": "thaumaturgicwonders:catalyzation",
   "stone": {
     "item": "thaumaturgicwonders:alchemist_stone"
@@ -8,14 +21,5 @@
   },
   "result": {
     "id": "thaumaturge:cluster_tin"
-  },
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:ores/tin"
-      }
-    }
-  ]
+  }
 }

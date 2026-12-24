@@ -1,5 +1,8 @@
 {
   "values": [
-    "thaumaturgicwonders:primordial_grain"
+    {
+      "id": "thaumaturgicwonders:primordial_grain",
+      "required": false
+    }
   ]
 }

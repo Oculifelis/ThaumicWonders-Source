@@ -1,9 +1,21 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicwonders:bone_bow",
-    "thaumaturgicwonders:alchemist_stone",
-    "thaumaturgicwonders:transmuter_stone",
-    "thaumaturgicwonders:alienist_stone"
+    {
+      "id": "thaumaturgicwonders:bone_bow",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:alchemist_stone",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:transmuter_stone",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:alienist_stone",
+      "required": false
+    }
   ]
 }

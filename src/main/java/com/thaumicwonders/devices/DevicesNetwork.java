@@ -88,12 +88,12 @@ public final class DevicesNetwork {
     static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("2");
         registrar.playToServer(TimewinderAction.TYPE, TimewinderAction.CODEC, (p, ctx) -> {
-            if (ctx.player() instanceof ServerPlayer player) {
+            if (ctx.player() instanceof ServerPlayer player && !player.isSpectator()) {
                 TimewinderItem.act(player, p.target());
             }
         });
         registrar.playToServer(StructureDivinerAction.TYPE, StructureDivinerAction.CODEC, (p, ctx) -> {
-            if (ctx.player() instanceof ServerPlayer player) {
+            if (ctx.player() instanceof ServerPlayer player && !player.isSpectator()) {
                 StructureDivinerItem.act(player, p.target());
             }
         });
@@ -108,11 +108,11 @@ public final class DevicesNetwork {
     }
 
     private static void handleOrb(OrbAction p, IPayloadContext ctx) {
-        if (!(ctx.player() instanceof ServerPlayer player) || player.distanceToSqr(p.pos().getCenter()) > REACH_SQ
+        if (!(ctx.player() instanceof ServerPlayer player) || player.isSpectator() || player.distanceToSqr(p.pos().getCenter()) > REACH_SQ
                 || !DevicesContent.isSurfaceWorld(player.level())) {
             return;
         }
-        if (player.level().getBlockEntity(p.pos()) instanceof OrbBlockEntity orb) {
+        if (player.mayInteract(player.level(), p.pos()) && player.level().getBlockEntity(p.pos()) instanceof OrbBlockEntity orb) {
             orb.act(player, p.choice());
         }
     }

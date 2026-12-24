@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "primordial"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "research": {
     "entry": "thaumaturgicwonders:primordial_accelerator"

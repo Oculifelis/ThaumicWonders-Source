@@ -31,7 +31,7 @@ public class CleansingCharmItem extends Item implements ICurioItem {
 
     @Override
     public void curioTick(SlotContext context, ItemStack stack) {
-        if (!(context.entity() instanceof ServerPlayer player)) {
+        if (!(context.entity() instanceof ServerPlayer player) || player.tickCount % NightVisionGogglesItem.STEP != 0) {
             return;
         }
         var warp = WarpHelper.getWarp(player);
@@ -39,8 +39,10 @@ public class CleansingCharmItem extends Item implements ICurioItem {
             return;
         }
         if (NightVisionGogglesItem.hasEnergy(stack)) {
-            int progress = progress(stack) + 1;
-            if (progress % 60 == 0) {
+            // Runs every STEP ticks, so progress moves STEP at a time; flux still comes once per 60 progress.
+            int prev = progress(stack);
+            int progress = prev + NightVisionGogglesItem.STEP;
+            for (int i = prev / 60; i < progress / 60; i++) {
                 AuraHelper.polluteAura(player.level(), player.blockPosition(), 0.1F, true);
             }
             if (progress >= MAX_PROGRESS) {

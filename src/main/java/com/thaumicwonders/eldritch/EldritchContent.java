@@ -35,9 +35,9 @@ public final class EldritchContent {
     private EldritchContent() {
     }
 
-    // The original's BlockTileTW (IRON, METAL): hardness 2, resistance 20 (modern 12).
+    // The original's BlockTileTW (IRON, METAL): hardness 2, resistance 20 (modern 12), drops with any tool.
     private static Block.Properties device(Block.Properties p) {
-        return p.mapColor(MapColor.COLOR_PURPLE).strength(2.0F, 12.0F).sound(SoundType.METAL).requiresCorrectToolForDrops();
+        return p.mapColor(MapColor.COLOR_PURPLE).strength(2.0F, 12.0F).sound(SoundType.METAL);
     }
 
     // ---- components ---------------------------------------------------------------------------------------------
@@ -49,7 +49,7 @@ public final class EldritchContent {
     /** A marker: a portal only works when this block stands at its link. */
     public static final DeferredBlock<Block> PORTAL_ANCHOR = TWRegistry.block("portal_anchor", Block::new, p -> device(p).noOcclusion());
     public static final DeferredBlock<PortalGeneratorBlock> PORTAL_GENERATOR = TWRegistry.block("portal_generator", PortalGeneratorBlock::new,
-            EldritchContent::device, PortalGeneratorItem::new, p -> p.rarity(Rarity.UNCOMMON));
+            p -> device(p).noOcclusion(), PortalGeneratorItem::new, p -> p.rarity(Rarity.UNCOMMON));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PortalGeneratorBlockEntity>> PORTAL_GENERATOR_BE =
             BLOCK_ENTITIES.register("portal_generator", () -> BlockEntityType.Builder.of(PortalGeneratorBlockEntity::new, PORTAL_GENERATOR.get()).build(null));
 

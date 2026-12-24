@@ -1,6 +1,7 @@
 package com.thaumicwonders.util;
 
 import com.mojang.serialization.Codec;
+import com.thaumicwonders.ThaumicWonders;
 import java.util.Optional;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -30,7 +31,11 @@ public final class ValueInput {
 
     public <T> Optional<T> read(String key, Codec<T> codec) {
         Tag t = tag.get(key);
-        return t == null ? Optional.empty() : codec.parse(ops, t).result();
+        if (t == null) {
+            return Optional.empty();
+        }
+        // Keeps what could be read of a list or map, so one bad entry does not take the rest with it.
+        return codec.parse(ops, t).resultOrPartial(error -> ThaumicWonders.LOG.error("Could not read all of '{}': {}", key, error));
     }
 
     public Optional<ValueInput> child(String key) {

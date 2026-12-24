@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "gear"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "research": {
     "entry": "thaumaturgicwonders:primal_destroyer"

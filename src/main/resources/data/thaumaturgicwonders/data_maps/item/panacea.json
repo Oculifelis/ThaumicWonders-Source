@@ -1,0 +1,58 @@
+{
+  "values": {
+    "thaumaturgicwonders:panacea": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "alchemy"
+        }
+      ],
+      "cures_harmful": true,
+      "effects": [
+        {
+          "id": "minecraft:regeneration",
+          "duration": 100,
+          "amplifier": 1
+        },
+        {
+          "id": "minecraft:absorption",
+          "duration": 2400
+        }
+      ]
+    },
+    "thaumaturgicwonders:enchanted_panacea": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "alchemy"
+        }
+      ],
+      "cures_harmful": true,
+      "effects": [
+        {
+          "id": "minecraft:regeneration",
+          "duration": 400,
+          "amplifier": 1
+        },
+        {
+          "id": "minecraft:resistance",
+          "duration": 6000
+        },
+        {
+          "id": "minecraft:fire_resistance",
+          "duration": 6000
+        },
+        {
+          "id": "minecraft:absorption",
+          "duration": 2400,
+          "amplifier": 3
+        },
+        {
+          "id": "thaumaturge:warp_ward",
+          "duration": 18000,
+          "ambient": true
+        }
+      ]
+    }
+  }
+}

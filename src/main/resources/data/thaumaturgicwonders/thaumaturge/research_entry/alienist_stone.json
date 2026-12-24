@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "primordial"
+    }
+  ],
   "category": "thaumaturgicwonders:thaumic_wonders",
   "name": "thaumaturgicwonders.research.alienist_stone.title",
   "parents": [

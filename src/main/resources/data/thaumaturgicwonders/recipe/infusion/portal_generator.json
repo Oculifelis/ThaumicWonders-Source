@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "eldritch"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "research": {
     "entry": "thaumaturgicwonders:void_portal"

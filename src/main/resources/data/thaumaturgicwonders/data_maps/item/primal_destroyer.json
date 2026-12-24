@@ -1,6 +1,12 @@
 {
   "values": {
     "thaumaturgicwonders:primal_destroyer": {
+      "neoforge:conditions": [
+        {
+          "type": "thaumaturgicwonders:feature",
+          "feature": "gear"
+        }
+      ],
       "hunger_limit": 600,
       "hit_feed": 120,
       "kill_feed": 600,

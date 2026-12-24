@@ -1,12 +1,4 @@
 {
-  "type": "thaumaturgicwonders:tag_smelting",
-  "ingredient": {
-    "item": "thaumaturgicwonders:eldritch_cluster_tin"
-  },
-  "result_tag": "c:ingots/tin",
-  "count": 3,
-  "experience": 1.0,
-  "cookingtime": 200,
   "neoforge:conditions": [
     {
       "type": "neoforge:not",
@@ -14,6 +6,18 @@
         "type": "neoforge:tag_empty",
         "tag": "c:ingots/tin"
       }
+    },
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "primordial"
     }
-  ]
+  ],
+  "type": "thaumaturgicwonders:tag_smelting",
+  "ingredient": {
+    "item": "thaumaturgicwonders:eldritch_cluster_tin"
+  },
+  "result_tag": "c:ingots/tin",
+  "count": 3,
+  "experience": 1.0,
+  "cookingtime": 200
 }

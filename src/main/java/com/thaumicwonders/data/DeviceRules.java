@@ -86,6 +86,7 @@ public final class DeviceRules {
         event.register(EncounterRules.RIFT_EFFECTS);
         event.register(ArrowProfile.TYPE);
         event.register(DestroyerProfile.TYPE);
+        event.register(PanaceaProfile.TYPE);
         event.register(ORE_PALETTE);
         event.register(BEACON_COST);
         event.register(CATALYST);

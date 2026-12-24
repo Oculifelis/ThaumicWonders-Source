@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "thaumaturgicwonders:feature",
+      "feature": "alchemy"
+    }
+  ],
   "category": "thaumaturgicwonders:thaumic_wonders",
   "name": "thaumaturgicwonders.research.alkahest.title",
   "parents": [

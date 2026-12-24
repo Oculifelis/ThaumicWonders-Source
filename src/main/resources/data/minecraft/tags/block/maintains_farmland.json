@@ -1,8 +1,17 @@
 {
   "replace": false,
   "values": [
-    "thaumaturgicwonders:cinderpearl_crop",
-    "thaumaturgicwonders:shimmerleaf_crop",
-    "thaumaturgicwonders:vishroom_crop"
+    {
+      "id": "thaumaturgicwonders:cinderpearl_crop",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:shimmerleaf_crop",
+      "required": false
+    },
+    {
+      "id": "thaumaturgicwonders:vishroom_crop",
+      "required": false
+    }
   ]
 }
